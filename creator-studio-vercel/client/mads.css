@@ -1,0 +1,149 @@
+/* Navigation icons from Lucide. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+body.madsStudio nav [data-view="today"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-sun%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M12%202v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2020v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m4.93%204.93%201.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m17.66%2017.66%201.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2012h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20%2012h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m6.34%2017.66-1.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m19.07%204.93-1.41%201.41%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="week"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-calendar-days%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M8%202v3%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M16%202v3%22%3E%3C%2Fpath%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2013h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2013h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M16%2013h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2017h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2017h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M16%2017h.01%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="timer"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-timer%22%20aria-hidden%3D%22true%22%3E%3Cline%20x1%3D%2210%22%20x2%3D%2214%22%20y1%3D%222%22%20y2%3D%222%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2212%22%20x2%3D%2215%22%20y1%3D%2214%22%20y2%3D%2211%22%3E%3C%2Fline%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%228%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="calendar"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-calendar-range%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M16%202v3%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%202v3%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17%2013h-6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2017H7%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%2013h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17%2017h.01%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="videos"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-clapperboard%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m12.296%203.464%203.02%203.956%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20.2%206%203%2011l-.9-2.4c-.3-1.1.3-2.2%201.3-2.5l13.5-4c1.1-.3%202.2.3%202.5%201.3z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%2011h18v8a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m6.18%205.276%203.1%203.899%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="templates"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-panels-top-left%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2021V9%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="ideas"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-lightbulb%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2018h6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2022h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="graphics"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-shapes%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M8.3%2010a.7.7%200%200%201-.626-1.079L11.4%203a.7.7%200%200%201%201.198-.043L16.3%208.9a.7.7%200%200%201-.572%201.1Z%22%3E%3C%2Fpath%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body.madsStudio nav [data-view="todos"]::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20class%3D%22lucide%20lucide-list-checks%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M13%205h8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2012h8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2019h8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m3%2017%202%202%204-4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m3%207%202%202%204-4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center/contain no-repeat}
+/* Only the creator workspace inherits this theme. */
+body.madsStudio {
+ --accent:var(--app-accent,#df303e);--studio-light:color-mix(in srgb,var(--accent) 65%,white);
+ --ink:#f7f7f8;--muted:#a9abb4;--line:#303137;--panel:#18191d;--raised:#222329;
+ background:#101114;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
+ & aside{background:#15161a;border-color:#292a30}
+ & .navlabel{color:#c6c7cf;letter-spacing:1.45px}
+ & nav button[data-view]{font-size:0;gap:12px;min-height:44px;border-radius:10px;color:#b9bbc4;transition:background .16s,color .16s}
+ & nav button[data-view]::before{content:"";width:20px;height:20px;flex:none;background:currentColor}
+ & nav button[data-view] span{font-size:14px;font-weight:550}
+ & nav button[data-view]:hover{background:#23242a;color:white}
+ & nav button[data-view].active{color:#fff;background:color-mix(in srgb,var(--accent) 17%,#17181b);box-shadow:inset 3px 0 var(--accent)}
+ & nav button.active::before{color:var(--studio-light)}
+ & nav b{font-size:11px;border-radius:6px;color:white}
+ & .profile{border-color:var(--line)}
+ & .profile .avatar{background:#303137;color:white;border:1px solid #494b53}
+ & main>header{border-color:var(--line);gap:12px}
+ & .quiet, & .muted, & #subtitle, & .profile small{color:var(--muted)}
+ & .quiet:hover{color:white;background:#2c2d33}
+ & .heading h1{font:800 clamp(32px,3vw,44px)/1.14 Manrope,system-ui,sans-serif;letter-spacing:-.045em}
+ & #dateLabel,.boardIntro .eyebrow{font-size:11px;color:#b5b7c1;letter-spacing:.115em}
+ & .heading{margin-block:28px 22px}
+ & .primary{border-radius:10px;background:var(--accent);color:white;box-shadow:inset 0 1px #ffffff25;transition:filter .16s,transform .16s}
+ & .primary:hover{filter:brightness(1.11);transform:translateY(-1px)}
+ & .primary:active{transform:translateY(1px)}
+ & .hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #383339;border-radius:18px;background:linear-gradient(112deg,#1d1e23 25%,#231d22 62%,color-mix(in srgb,var(--accent) 24%,#19191d));box-shadow:none}
+ & .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse 32% 170% at 86% 135%,transparent 0 13px,#ffffff0d 14px,transparent 15px 20px);mask-image:linear-gradient(95deg,transparent 35%,#000)}
+ & .hero h2{color:white;letter-spacing:-.035em;text-wrap:balance}
+ & .hero .eyebrow{font-size:11px;color:color-mix(in srgb,var(--progress-color) 48%,white)}
+ & .hero :is(small,p){color:#cbc9ce}
+ & .hero .progress{height:9px;background:#ffffff19}
+ & .hero .progress i,& .hero .ring{box-shadow:none}
+ & .ring>div{background:#211e23}
+ & #progressText{font-size:13px;font-variant-numeric:tabular-nums}
+ & .toolbar,& .sectionline,& .boardDayHeader,& .tabs,& .calendarGrid{border-color:var(--line)}
+ & .dateControl,& .tabs button:not(.selected){color:#bfc0c8}
+ & .dateControl button{border-radius:8px}
+ & .dateControl button:hover{background:#303137}
+ & :is(.boardDay,.boardUnplaced,.video,.templateCard,.ideaGroup,.dayTaskGroup,.focusStage,.focusHistory,.todoBulk,.todoItem,.tm-surface,#appearanceEditor,.empty,.calendarScroll),& #overlay-creator-widget :is(.oc-controls,.oc-preview){background:var(--panel);border-color:var(--line);border-radius:13px;color:var(--ink)}
+ & .boardDay{min-height:228px}
+ & .boardDayHeader span{font-size:11px;color:var(--muted)}
+ & .boardDayHeader strong{font-variant-numeric:tabular-nums}
+ & .boardDayHeader .boardCount,& .boardIntro b{background:#303139;color:#d4d5dc;border-radius:6px;font-size:11px}
+ & .boardToday{background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:inset 0 3px var(--accent)}
+ & .boardToday .boardDayHeader :is(strong,div span){color:var(--studio-light)}
+ & .boardDropHint{font-size:11px;line-height:1.45;color:#9699a4;padding:40px 4px}
+ & .boardDropHint::before{content:"+";display:block;margin:0 auto 6px;font-size:20px;color:#858995}
+ & .boardUnplaced{border-color:#404249}
+ & .boardUnplaced p,& .bankToggleHint,& .bankChannelEmpty{color:var(--muted)}
+ & .calDay:not(.isToday){border-color:var(--line)}
+ & .calDay:not(.isToday):hover{background:#25262b}
+ & dialog:not(#profilePicker,#syncGate){background:#1b1c21;color:var(--ink);border:1px solid #393a42;border-radius:18px;box-shadow:0 24px 80px #0008}
+ & dialog::backdrop{background:#060709b8}
+ & :is(dialog,main) :is(input:not([type]),input[type=text],input[type=search],textarea,select):not(.focusCustom input){background:#121317;border:1px solid #404149;border-radius:9px;color:var(--ink)}
+ & :is(input,textarea)::placeholder{color:#9698a3}
+ & :is(button,input,textarea,select,a,summary):focus-visible{outline:2px solid var(--studio-light);outline-offset:3px}
+ & #graphicsSubmenu button{border-radius:9px;color:#bfc0c8}
+ & #graphicsSubmenu button[aria-pressed=true]{color:white;background:color-mix(in srgb,var(--accent) 24%,#17181b)}
+ @media(min-width:701px){
+  & aside{padding-inline:18px;overflow-y:auto}
+  & .navlabel{display:flex;align-items:center;gap:10px;line-height:1.4;margin-bottom:26px}
+  & .navlabel::before{content:"";flex:none;width:32px;height:32px;border-radius:10px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 9L23 16L12 23Z' fill='white'/%3E%3C/svg%3E") center/contain}
+  & nav button[data-view]{margin-bottom:4px}
+  & nav [data-view=templates]{margin-top:20px}
+  & main>header{min-height:58px}
+  & .heading .primary{min-height:44px;padding-inline:20px;font-size:14px}
+ }
+ @media(max-width:700px){
+  & nav button[data-view]{gap:7px;padding:10px 12px;flex:0 0 auto}
+  & nav button[data-view] span{font-size:13px}
+  & nav button[data-view].active{box-shadow:inset 0 -2px var(--accent)}
+  & .heading{margin-block:20px 16px}
+  & .hero{padding:18px}
+  & main>header{gap:6px;flex-wrap:wrap}
+  & .dateControl button,& .heading .primary{min-height:44px}
+ }
+ @media(prefers-reduced-motion:reduce){& .primary,& nav button[data-view]{transition:none;transform:none}}
+}
+body.madsStudio .heading{padding-block:0}
+body.madsStudio main>header{height:auto;min-height:64px;padding-block:10px}
+body.madsStudio .syncStatus{font-size:12px}
+body.madsStudio .toolbar{margin-block:20px}
+body.madsStudio .hero .progress i{box-shadow:none}
+@media(max-width:700px){
+ body.madsStudio aside nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
+ body.madsStudio aside nav button[data-view]{width:100%;padding:6px 2px;gap:4px;justify-content:center;min-width:0}
+ body.madsStudio aside nav button[data-view] span{font-size:12px;overflow-wrap:anywhere}
+ body.madsStudio aside nav button[data-view]::before{width:16px;height:16px}
+ body.madsStudio nav b{margin-left:0;padding:2px 4px}
+ body.madsStudio main>header{height:auto;min-height:52px}
+ body.madsStudio .syncStatus{font-size:10px}
+}
+@media(max-width:370px){
+ body.madsStudio aside nav button[data-view]{flex-direction:column;position:relative}
+ body.madsStudio nav b{position:absolute;right:3px;top:3px}
+}

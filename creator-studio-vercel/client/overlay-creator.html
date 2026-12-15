@@ -1,0 +1,24 @@
+<div id="overlay-creator-widget">
+  <section class="oc-controls" aria-labelledby="oc-controls-title">
+    <h2 id="oc-controls-title">Stream-overlay</h2>
+    <label class="oc-label" for="oc-search">Find en klub</label>
+    <div class="oc-search">
+      <input class="oc-input" id="oc-search" type="search" placeholder="Søg efter klub..." autocomplete="off" maxlength="100" aria-controls="oc-results">
+      <div class="oc-results" id="oc-results" aria-label="Søgeresultater" hidden></div>
+    </div>
+    <div class="oc-shortcuts" aria-label="Populære klubber"></div>
+    <label class="oc-label" for="oc-heading">Overskrift</label>
+    <input class="oc-input" id="oc-heading" value="Sæson 1" maxlength="80">
+    <label class="oc-label" for="oc-subtitle">Undertekst / klubnavn</label>
+    <input class="oc-input" id="oc-subtitle" value="Chelsea" maxlength="100">
+    <label class="oc-label" for="oc-upload">Upload eget logo</label>
+    <input class="oc-input oc-upload" id="oc-upload" type="file" accept="image/*">
+    <label class="oc-label"><input id="oc-logo-backing" type="checkbox"> Hvid cirkel bag logoet</label>
+    <button class="oc-download" type="button" disabled>↓ Download PNG</button>
+    <p class="oc-status" role="status"></p>
+  </section>
+  <section class="oc-preview" aria-label="Forhåndsvisning">
+    <div class="oc-preview-header"><strong>Forhåndsvisning</strong><span>1920 × 1080 · PNG</span></div>
+    <canvas class="oc-canvas" width="1920" height="1080" aria-label="Forhåndsvisning af overlay">Din browser understøtter ikke Canvas.</canvas>
+  </section>
+</div>

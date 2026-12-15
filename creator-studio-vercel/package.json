@@ -1,0 +1,23 @@
+{
+  "name": "creator-studio-vercel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node --env-file-if-exists=.env.local scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "db:setup": "node --env-file-if-exists=.env.local scripts/setup.mjs",
+    "db:import": "node --env-file-if-exists=.env.local scripts/import.mjs"
+  },
+  "dependencies": {
+    "postgres": "3.4.7",
+    "fflate": "0.8.3",
+    "@supabase/supabase-js": "^2.90.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14"
+  }
+}

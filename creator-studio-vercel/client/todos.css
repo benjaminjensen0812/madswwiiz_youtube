@@ -1,0 +1,52 @@
+#todosPage{--todo-green:#57d7a1;font-size:1rem;padding-bottom:40px}
+#todosPage[hidden]{display:none}
+.todoHero h2{font-size:1.5rem}.todoHero p{font-size:1rem;line-height:1.6}.todoHero small{font-size:.875rem}.todoHero .ring small{font-size:.65rem}
+#todoCapyMood{width:150px;height:150px;background-image:url("/capybara-moods.webp");background-size:300% 200%;background-repeat:no-repeat;border-radius:22px;box-shadow:0 5px 22px #0003}
+@media(max-width:900px){#todoCapyMood{width:110px;height:110px}}@media(max-width:700px){#todoCapyMood{margin:auto}}
+#todoQuickAdd{display:flex;gap:10px;margin-top:24px}
+#todoNewTitle{flex:1;min-width:0;width:auto;font-size:1rem;padding:16px;margin:0;background:#211e27;border:1px solid #ffffff25;border-radius:10px;color:inherit}
+#todoQuickAdd .primary{width:auto;margin:0;white-space:nowrap;font-size:.875rem}
+.todoBulk{margin-top:12px;border:1px solid #ffffff20;border-radius:9px;background:#1c1b22}
+.todoBulk summary{padding:14px 16px;cursor:pointer;font-size:.875rem;font-weight:600}
+#todoBulkForm{padding:0 16px 16px}
+#todoBulkForm label{font-size:.875rem}
+#todoBulkText{display:block;width:100%;font:inherit;font-size:1rem;line-height:1.7;resize:vertical;padding:12px;border:1px solid #70505e;border-radius:7px;background:#25212a;color:inherit;margin:8px 0 12px}
+.todoBulkFooter{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.875rem}
+#todoBulkAdd{width:auto;margin:0;font-size:.875rem}
+#todoBulkMessage{margin-bottom:0;font-size:.875rem;line-height:1.5}
+#todoBulkMessage:empty{display:none}
+.todoListBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.todoFilters{display:flex;gap:5px;padding:4px;background:#ffffff07;border:1px solid #ffffff12;border-radius:9px}
+.todoFilters button{padding:9px 15px;border-radius:6px;font-size:.875rem}
+.todoFilters [aria-pressed="true"]{background:#4d2633;color:#fff}
+#todosPage .quiet{font-size:.875rem}
+#todoMessage,#todoEditError{color:#fba2b2;font-size:.875rem}
+#todoMessage:empty,#todoEditError:empty{display:none}
+#todoList{display:grid;gap:10px}
+.todoRow{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #ffffff19;background:#1c1b22;border-radius:11px;transition:border-color .2s,background .2s}
+.todoRow:hover{border-color:#805260;background:#221e27}
+.todoCheck{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:2px solid #83717f;border-radius:8px;font-size:1rem}
+.todoCheck[aria-pressed="true"]{background:var(--todo-green);border-color:var(--todo-green);color:#102c20;font-weight:800}
+.todoText{flex:1;min-width:0;text-align:left;padding:0}
+.todoText strong{display:block;font-size:1rem;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.todoText>span{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px;font-size:.875rem;color:#b5a6b2}
+.todoText>span:empty{display:none}
+.todoText .todoPriorityTag{color:#ffcb80}
+.todoText .todoOverdue{color:#ff8d9f}
+.todoCompleted .todoText strong{text-decoration:line-through;color:#a7b9ae}
+.todoCompleted{background:#16241e;border-color:#2f4e3e}
+.todoEmpty{text-align:center;padding:48px 20px;border:1px dashed #654453;border-radius:12px;color:#c4b7c0}
+.todoEmpty>span{display:block;font-size:2rem;color:var(--todo-green)}
+.todoEmpty h3{font-size:1.1rem;margin:14px 0 8px;color:#fff}
+.todoEmpty p{font-size:1rem;margin:0;line-height:1.6}
+#todoUndo{padding:14px;margin-top:14px;background:#213329;border:1px solid #3b6751;border-radius:8px}
+#todoUndo button{text-decoration:underline;margin-left:10px;font-weight:600}
+#todoEditor{width:min(520px,calc(100% - 28px))}
+#todoEditor label{font-size:.875rem}
+#todoEditor textarea{width:100%;font:inherit;padding:12px;background:#25212a;color:inherit;border:1px solid #70505e;border-radius:7px;margin:8px 0 18px}
+.todoEditMeta{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.todoImportant{display:flex;align-items:center;gap:8px}
+#todoPriority{width:auto;margin:0}
+#todoEditor .primary{font-size:.875rem}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){#todoQuickAdd{flex-wrap:wrap}#todoNewTitle{flex-basis:100%}.todoRow{padding:14px;gap:10px}.todoFilters button{padding:8px 12px}}
