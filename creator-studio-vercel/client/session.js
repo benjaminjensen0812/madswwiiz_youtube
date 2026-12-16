@@ -5,7 +5,17 @@
  try{
   const config=await (await nativeFetch('/api/config')).json();
   if(!config.url||!config.key)throw Error(config.error||'Supabase mangler.');
-  const auth=window.supabase.createClient(config.url,config.key,{auth:{detectSessionInUrl:false}}).auth;
+  const preferenceKey='studio-remember-login';
+  const storage={
+   getItem:key=>localStorage.getItem(key)??sessionStorage.getItem(key),
+   setItem:(key,value)=>{
+    const remember=localStorage.getItem(preferenceKey)!=='false';
+    (remember?localStorage:sessionStorage).setItem(key,value);
+    (remember?sessionStorage:localStorage).removeItem(key);
+   },
+   removeItem:key=>{localStorage.removeItem(key);sessionStorage.removeItem(key)}
+  };
+  const auth=window.supabase.createClient(config.url,config.key,{auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,storage}}).auth;
   async function authorized(input,init){
    const req=new Request(input,init);
    const url=new URL(req.url);
@@ -18,10 +28,15 @@
   }
   if(login){
    const form=document.querySelector('form'),button=form.querySelector('button');
+   const remember=form.elements.remember;
+   remember.checked=localStorage.getItem(preferenceKey)!=='false';
+   const {data:{session:existing}}=await auth.getSession();
+   if(existing&&(await authorized('/api/session')).ok){location.replace('/');return}
    button.disabled=false;
    form.onsubmit=async e=>{
     e.preventDefault();button.disabled=true;status.textContent='';
     try{
+     localStorage.setItem(preferenceKey,String(remember.checked));
      const {error}=await auth.signInWithPassword({email:form.elements[0].value.trim(),password:form.elements[1].value});
      if(error){status.textContent='Kontrollér e-mail og adgangskode.';return}
      const res=await authorized('/api/session');
