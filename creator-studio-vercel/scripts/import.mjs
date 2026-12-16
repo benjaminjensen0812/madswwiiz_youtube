@@ -1,11 +1,28 @@
 import {DatabaseSync} from 'node:sqlite';
+import {readFile} from 'node:fs/promises';
 import {connect} from '../server/database.mjs';
-if(!process.argv[2])throw Error('Angiv stien til en lokal SQLite-kopi.');
-const source=new DatabaseSync(process.argv[2],{readOnly:true});
-const videos=source.prepare('SELECT id,data,version FROM studio_videos ORDER BY rowid').all();
-const meta=source.prepare("SELECT id,value FROM studio_meta WHERE id='appearance' OR id LIKE 'todo:%' OR id LIKE 'template:%' OR id LIKE 'reaction-channel:%' OR id LIKE 'inspiration-channel:%'").all();
-source.close();
-for(const row of [...videos,...meta])JSON.parse(row.data??row.value);
+const file=process.argv[2];
+if(!file)throw Error('Angiv stien til workspace-eksporten (.json eller .sqlite).');
+let videos,meta;
+if(file.toLowerCase().endsWith('.json')){
+ const backup=JSON.parse(await readFile(file,'utf8'));
+ if(backup.version!==1||!Array.isArray(backup.videos)||!Array.isArray(backup.meta))throw Error('Ugyldig workspace-eksport.');
+ ({videos,meta}=backup);
+}else{
+ const source=new DatabaseSync(file,{readOnly:true});
+ try {
+  videos=source.prepare('SELECT id,data,version FROM studio_videos ORDER BY rowid').all();
+  meta=source.prepare('SELECT id,value FROM studio_meta').all();
+ }finally{source.close()}
+}
+meta=meta.filter(row=>/^(appearance$|todo:|template:|reaction-channel:|inspiration-channel:)/.test(row.id));
+for(const row of videos){
+ if(typeof row.id!=='string'||typeof row.data!=='string'||!Number.isInteger(row.version)||JSON.parse(row.data)?.id!==row.id)throw Error('Ugyldig videopost i eksporten.');
+}
+for(const row of meta){
+ if(typeof row.value!=='string')throw Error('Ugyldig indstilling i eksporten.');
+ JSON.parse(row.value);
+}
 const sql=connect(process.env.DATABASE_URL);
 try{
  await sql.begin(async tx=>{
