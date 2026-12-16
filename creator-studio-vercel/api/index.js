@@ -30,14 +30,20 @@ export async function dispatch(req,env=process.env){
  const auth=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:token},signal:AbortSignal.timeout(9000)});
  if(!auth.ok)return fail(auth.status>=500?503:401,'Kunne ikke bekræfte login.');
  const user=await auth.json();
- if(!user.id||!user.email||!user.email_confirmed_at)return fail(403,'Bekræft din e-mail.');
+ if(!user.id||!user.email||!user.email_confirmed_at){
+   console.warn('studio_auth: email_not_confirmed');
+   return fail(403,'Din e-mail skal bekræftes i Supabase, før du kan åbne Creator Studio.');
+ }
  const headers=new Headers(req.headers);
  headers.delete('authorization');
  headers.set('oai-authenticated-user-id',user.id);
  headers.set('oai-authenticated-user-email',user.email);
  const verified=new Request(req,{headers});
  const identity=workspaceIdentity(verified,env);
- if(!identity)return fail(403,'Denne konto har ikke adgang.');
+ if(!identity){
+   console.warn('studio_auth: role_not_assigned');
+   return fail(403,'Dit login blev godkendt, men Creator Studio kunne ikke tildele kontoen en rolle.');
+ }
  if(endpoint==='session')return Response.json(identity);
  const handler=routes.get(endpoint);
  if(!handler)return fail(404,'Ukendt funktion');

@@ -25,7 +25,12 @@
      const {error}=await auth.signInWithPassword({email:form.elements[0].value.trim(),password:form.elements[1].value});
      if(error){status.textContent='Kontrollér e-mail og adgangskode.';return}
      const res=await authorized('/api/session');
-     if(!res.ok){await auth.signOut({scope:'local'});status.textContent=(await res.json()).error;return}
+     if(!res.ok){
+      const detail=await res.json().catch(()=>null);
+      status.textContent=detail?.error||'Creator Studio kunne ikke kontrollere din adgang ('+res.status+').';
+      await auth.signOut({scope:'local'}).catch(()=>{});
+      return;
+     }
      location.replace('/');
     }catch{status.textContent='Forbindelsen mislykkedes. Prøv igen.'}finally{button.disabled=false}
    };
