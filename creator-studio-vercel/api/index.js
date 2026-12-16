@@ -47,8 +47,22 @@ export async function dispatch(req,env=process.env){
  if(endpoint==='session')return Response.json(identity);
  const handler=routes.get(endpoint);
  if(!handler)return fail(404,'Ukendt funktion');
- db??=database(connect(env.DATABASE_URL));
- return handler(verified,{...env,DB:db});
+ try{
+   db??=database(connect(env.DATABASE_URL));
+   return await handler(verified,{...env,DB:db});
+ }catch(error){
+   const code=error?.code;
+   const groups=[
+     [['28P01','28000','XX000'],'DB_LOGIN','Kontrollér forbindelsesstrengen fra Supabase Transaction pooler i DATABASE_URL.'],
+     [['42P01','3F000'],'DB_TABLES','Kør supabase/setup.sql i SQL Editor i det projekt, DATABASE_URL peger på.'],
+     [['42501'],'DB_PERMISSIONS','Databasebrugeren har ikke adgang til workspace-tabellerne.'],
+     [['ENOTFOUND','EAI_AGAIN','ENETUNREACH','EHOSTUNREACH','ECONNREFUSED','ETIMEDOUT','CONNECT_TIMEOUT','CONNECTION_CLOSED'],'DB_CONNECTION','Kontrollér værten og port 6543 i Supabase Transaction pooler.'],
+     [['ERR_INVALID_URL'],'DB_URL','DATABASE_URL skal være en komplet PostgreSQL-forbindelsesstreng.'],
+   ];
+   const [,reference,message]=groups.find(([codes])=>codes.includes(code))??[[],'DB_UNKNOWN','Workspace kunne ikke hentes fra databasen.'];
+   console.warn('studio_database:',endpoint,reference);
+   return fail(503,message+' ('+reference+')');
+ }
 }
 export default {async fetch(req){
  try{
