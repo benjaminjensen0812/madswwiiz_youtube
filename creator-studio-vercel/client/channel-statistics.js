@@ -12,7 +12,7 @@
  }
  root.ChannelStatistics={summarize};
  if(typeof document==='undefined')return;
- const nav=document.createElement('button');nav.type='button';nav.dataset.view='channel-statistics';nav.textContent='Kanalstatistik';document.querySelector('nav').append(nav);
+ const nav=document.createElement('button');nav.type='button';nav.dataset.view='channel-statistics';nav.innerHTML='<span>Kanalstatistik</span>';document.querySelector('nav').append(nav);
  const page=document.createElement('section');page.id='channelStatistics';page.hidden=true;page.innerHTML='<div class="tabs" role="group" aria-label="Statistikperiode"><button type="button" data-days="7">Seneste 7 dage</button><button type="button" data-days="30">Seneste 30 dage</button></div><p class="statisticsRange"></p><div class="statisticsResults" aria-live="polite"></div>';document.querySelector('main').append(page);
  let days=7;
  function draw(){
