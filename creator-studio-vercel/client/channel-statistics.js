@@ -1,0 +1,30 @@
+/* Calendar dates use the browser's local timezone, matching localDay in app.js. */
+(function(root){
+ function summarize(videos,channels,days,now=new Date()){
+  const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const end=key(now),first=new Date(now);first.setHours(12,0,0,0);first.setDate(first.getDate()-(days-1));
+  const start=key(first),counts=new Map(channels.map(c=>[c,0])),seen=new Set();
+  for(const v of videos){
+   if(v.deletedAt||v.inIdeas||v.inVideoBank||v.inShorts||!/^\d{4}-\d{2}-\d{2}$/.test(v.publishDate||'')||v.publishDate<start||v.publishDate>end||!counts.has(v.channel)||seen.has(v.id))continue;
+   seen.add(v.id);counts.set(v.channel,counts.get(v.channel)+1);
+  }
+  return {start,end,rows:[...counts].map(([channel,count])=>({channel,count})).sort((a,b)=>b.count-a.count)};
+ }
+ root.ChannelStatistics={summarize};
+ if(typeof document==='undefined')return;
+ const nav=document.createElement('button');nav.type='button';nav.dataset.view='channel-statistics';nav.textContent='Kanalstatistik';document.querySelector('nav').append(nav);
+ const page=document.createElement('section');page.id='channelStatistics';page.hidden=true;page.innerHTML='<div class="tabs" role="group" aria-label="Statistikperiode"><button type="button" data-days="7">Seneste 7 dage</button><button type="button" data-days="30">Seneste 30 dage</button></div><p class="statisticsRange"></p><div class="statisticsResults" aria-live="polite"></div>';document.querySelector('main').append(page);
+ let days=7;
+ function draw(){
+  const result=summarize(videos,channels,days),max=Math.max(1,...result.rows.map(r=>r.count));
+  const format=s=>new Date(s+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'});
+  page.querySelector('.statisticsRange').textContent=`${format(result.start)} – ${format(result.end)} · ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+  page.querySelectorAll('[data-days]').forEach(b=>{b.classList.toggle('selected',+b.dataset.days===days);b.setAttribute('aria-pressed',String(+b.dataset.days===days))});
+  page.querySelector('.statisticsResults').innerHTML=`<h2>Udgivelser pr. kanal</h2>${result.rows.every(r=>!r.count)?'<p>Ingen udgivelser i perioden.</p>':''}<ul class="statisticsBars">${result.rows.map(r=>`<li><div class="statisticsLabel">${channelMark(r.channel)}<strong>${r.count} ${r.count===1?'video':'videoer'}</strong></div><div class="statisticsTrack" aria-hidden="true"><div style="width:${100*r.count/max}%"></div></div></li>`).join('')}</ul><p class="statisticsNote">Baseret på videokalenderens udgivelsesdatoer til og med i dag.</p>`;
+ }
+ page.onclick=e=>{const b=e.target.closest('[data-days]');if(b){days=+b.dataset.days;draw()}};
+ nav.onclick=()=>{view='channel-statistics';render()};
+ const previous=render;render=function(){previous();page.hidden=view!=='channel-statistics';nav.classList.toggle('active',!page.hidden);if(page.hidden)return;$('#title').textContent='Kanalstatistik';$('#subtitle').textContent='Udgivelser fra din videokalender';for(const s of ['.hero','#list','#weekOverview','#calendar','#focusTimer','#newVideo']){const el=$(s);if(el)el.hidden=true}document.querySelectorAll('main > .sectionline').forEach(el=>el.hidden=true);draw()};
+ setInterval(()=>{if(!page.hidden)draw()},60000);
+ render();
+})(globalThis);

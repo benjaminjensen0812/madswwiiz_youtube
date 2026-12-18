@@ -397,3 +397,5 @@ body.randomArrowFullscreen{overflow:hidden}
 .ra-dial{z-index:1}
 .ra-controls output{display:inline-block;min-width:35px;text-align:right;margin-left:5px}
 .ra-controls input[type=range]{width:140px;padding:0;accent-color:var(--app-accent,#df303e)}
+
+#channelStatistics{max-width:900px}#channelStatistics .tabs{display:flex;flex-wrap:wrap;gap:8px}#channelStatistics .tabs button{min-height:44px}.statisticsRange,.statisticsNote{color:var(--muted);line-height:1.6}.statisticsResults{margin-top:32px}.statisticsResults h2{font-size:22px}.statisticsBars{list-style:none;padding:0;display:grid;gap:28px;margin:28px 0}.statisticsLabel{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}.statisticsLabel strong{white-space:nowrap;font-variant-numeric:tabular-nums}.statisticsTrack{height:16px;background:var(--surface,#25262c);border-radius:5px;overflow:hidden}.statisticsTrack>div{height:100%;background:var(--accent,#df303e);border-radius:5px}@media(max-width:600px){.statisticsLabel{flex-wrap:wrap}.statisticsRange{font-size:14px}#channelStatistics .tabs button{flex:1}}
