@@ -10,3 +10,12 @@ for(const days of [7,30])test(`${days} calendar days: inclusive boundaries, futu
  assert.equal(result.start,first);assert.deepEqual(result.rows,[{channel:'A',count:2},{channel:'B',count:0}]);
  assert.ok(ChannelStatistics.summarize([],['A','B'],days,now).rows.every(r=>r.count===0));
 });
+
+test('Selected month includes its boundaries, leap day and excludes future releases',()=>{
+ const v=(id,publishDate)=>({id,publishDate,channel:'A'});
+ const videos=[v('1','2024-02-01'),v('2','2024-02-29'),v('3','2024-01-31'),v('4','2024-03-01')];
+ const full=ChannelStatistics.summarize(videos,['A','B'],'2024-02',new Date(2024,2,5));
+ assert.equal(full.start,'2024-02-01');assert.equal(full.end,'2024-02-29');assert.equal(full.rows[0].count,2);assert.equal(full.rows[1].count,0);
+ assert.equal(ChannelStatistics.summarize(videos,['A'],'2024-02',new Date(2024,1,15)).rows[0].count,1);
+ assert.equal(ChannelStatistics.summarize(videos,['A'],'2024-03',new Date(2024,1,15)).rows[0].count,0);
+});
