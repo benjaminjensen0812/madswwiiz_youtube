@@ -112,7 +112,7 @@ body.madsStudio {
  @media(min-width:701px){
   & aside{padding-inline:18px;overflow-y:auto}
   & .navlabel{display:flex;align-items:center;gap:10px;line-height:1.4;margin-bottom:26px}
-  & .navlabel::before{content:"";flex:none;width:32px;height:32px;border-radius:10px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 9L23 16L12 23Z' fill='white'/%3E%3C/svg%3E") center/contain}
+  & .navlabel::before{content:"";flex:none;width:56px;height:48px;border-radius:10px;background:#000 url("/studio-logo.png") center/contain no-repeat}
   & nav button[data-view]{margin-bottom:4px}
   & nav [data-view=templates]{margin-top:20px}
   & main>header{min-height:58px}
@@ -153,3 +153,8 @@ body.madsStudio nav [data-view="channel-statistics"]::before{mask:url("data:imag
 /* Channel card palettes must follow the dark Studio surface. */
 body.madsStudio .templateCard{--card-ink:var(--ink,#f4f4f5);--card-muted:var(--muted,#b9bbc4)}
 body.madsStudio .templateCard .ideaOpen{color:var(--ink,#f4f4f5)}
+
+@media(max-width:700px){
+ body.madsStudio .navlabel{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+ body.madsStudio .navlabel::before{content:"";flex:none;width:40px;height:34px;border-radius:8px;background:#000 url("/studio-logo.png") center/contain no-repeat}
+}
