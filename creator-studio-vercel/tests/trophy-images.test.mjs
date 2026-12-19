@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {access} from 'node:fs/promises';
 import {createTrophyImageLoader} from '../client/trophy-editor.js';
-import {illustrated} from '../client/trophy-data.js';
+import {illustrated, trophies} from '../client/trophy-data.js';
 
 test('failed trophy images retry and recover on a later click without caching the failure',async()=>{
   let attempts=0;
@@ -31,6 +31,7 @@ test('simultaneous library and cabinet requests share image loading',async()=>{
   assert.equal(attempts,1);
 });
 
-test('all illustrated catalog trophies have a packaged source image',async()=>{
+test('all catalog trophies have a packaged source image',async()=>{
+  assert.deepEqual(illustrated,new Set(trophies.map(trophy=>trophy.id)));
   await Promise.all([...illustrated,'walnut'].map(id=>access(new URL('../public/trophy-assets/'+id+'.webp',import.meta.url))));
 });

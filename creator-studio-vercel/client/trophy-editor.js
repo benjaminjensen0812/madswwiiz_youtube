@@ -115,7 +115,7 @@ export function mountTrophyEditor(root) {
         <label>Søg<input id="tc-query" type="search" placeholder="Trofæ, turnering eller land…"></label>
         <label>Kategori<select id="tc-category"><option value="">Alle kategorier</option>${Object.entries(categories).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')}</select></label>
         <div class="tc-trophies"></div>
-        <p class="tc-note">Trofæbillederne er AI-illustrationer. Poster uden billede kan bruges med dit eget billede.</p>
+        <p class="tc-note">Billeder fra Wikimedia Commons og AI-illustrationer. <a href="/trophy-assets/kilder.html" target="_blank" rel="noopener" style="color:inherit">Kilder og licenser</a></p>
         <label>Eget trofæbillede<input id="tc-trophy-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
       </section>
       <section class="tc-controls">

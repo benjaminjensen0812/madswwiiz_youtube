@@ -61,4 +61,4 @@ export const themes = {
   custom: ['Custom','#a66d45','#4b2920','#e4a574','#ffdfaa',[]],
 };
 
-export const illustrated = new Set(['ucl','uel','uecl','world-cup','ballon','uefa-super','pl','laliga','bundesliga','fa','euro','copa-america','efl','copa-rey','dfb','shield','nations','shoe','coppa','coupe','trophee','superliga','serie-a','eredivisie']);
+export const illustrated = new Set(trophies.map(trophy => trophy.id));
