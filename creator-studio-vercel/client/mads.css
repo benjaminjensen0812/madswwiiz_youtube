@@ -112,7 +112,7 @@ body.madsStudio {
  @media(min-width:701px){
   & aside{padding-inline:18px;overflow-y:auto}
   & .navlabel{display:flex;align-items:center;gap:10px;line-height:1.4;margin-bottom:26px}
-  & .navlabel::before{content:"";flex:none;width:56px;height:48px;border-radius:10px;background:#000 url("/studio-logo.png") center/contain no-repeat}
+  & .navlabel::before{content:"";flex:none;width:56px;height:48px;border-radius:10px;background:transparent url("/studio-logo-transparent.png") center/contain no-repeat}
   & nav button[data-view]{margin-bottom:4px}
   & nav [data-view=templates]{margin-top:20px}
   & main>header{min-height:58px}
@@ -156,5 +156,5 @@ body.madsStudio .templateCard .ideaOpen{color:var(--ink,#f4f4f5)}
 
 @media(max-width:700px){
  body.madsStudio .navlabel{display:flex;align-items:center;gap:10px;margin:0 0 14px}
- body.madsStudio .navlabel::before{content:"";flex:none;width:40px;height:34px;border-radius:8px;background:#000 url("/studio-logo.png") center/contain no-repeat}
+ body.madsStudio .navlabel::before{content:"";flex:none;width:40px;height:34px;border-radius:8px;background:transparent url("/studio-logo-transparent.png") center/contain no-repeat}
 }
