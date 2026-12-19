@@ -1,3 +1,4 @@
+import {sharedIdentity,sharedLogin} from '../server/shared-access.mjs';
 import {connect,database} from '../server/database.mjs';
 import {workspace,workspaceIdentity} from '../server/workspace.mjs';
 import {appearance} from '../server/appearance.mjs';
@@ -20,6 +21,16 @@ export async function dispatch(req,env=process.env){
    return new Response(r.body,{headers:{'Content-Type':type,'Cache-Control':'public,max-age=86400'}});
  }
  if(!['GET','POST'].includes(req.method))return fail(405,'Ukendt metode');
+ const headers=new Headers(req.headers);
+ headers.delete('oai-authenticated-user-id');headers.delete('oai-authenticated-user-email');
+ if(env.SITE_PASSWORD){
+  if(endpoint==='config')return Response.json({mode:'shared'});
+  if(endpoint==='login'||endpoint==='logout')return sharedLogin(req,env,endpoint==='logout');
+  if(!sharedIdentity(req,env))return fail(401,'Indtast adgangskoden.');
+  headers.set('oai-authenticated-user-id','shared-workspace');
+  headers.set('oai-authenticated-user-email',env.ADMIN_EMAIL||'shared@studio.local');
+  env={...env,ADMIN_EMAIL:env.ADMIN_EMAIL||'shared@studio.local'};
+ }else{
  const base=env.SUPABASE_URL?.replace(/\/$/,'');
  const key=env.SUPABASE_PUBLISHABLE_KEY;
  if(!base||!key||!env.DATABASE_URL||!env.MADS_EMAIL||!env.PATRICK_EMAIL)return fail(503,'Supabase er endnu ikke konfigureret.');
@@ -34,10 +45,11 @@ export async function dispatch(req,env=process.env){
    console.warn('studio_auth: email_not_confirmed');
    return fail(403,'Din e-mail skal bekræftes i Supabase, før du kan åbne Creator Studio.');
  }
- const headers=new Headers(req.headers);
+
  headers.delete('authorization');
  headers.set('oai-authenticated-user-id',user.id);
  headers.set('oai-authenticated-user-email',user.email);
+ }
  const verified=new Request(req,{headers});
  const identity=workspaceIdentity(verified,env);
  if(!identity){

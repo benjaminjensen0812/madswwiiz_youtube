@@ -4,6 +4,30 @@
  const redirect=()=>location.replace('/login.html');
  try{
   const config=await (await nativeFetch('/api/config')).json();
+  if(config.mode==='shared'){
+   const check=()=>nativeFetch('/api/session');
+   if(login){
+    const form=document.querySelector('form'),button=form.querySelector('button');
+    form.querySelector('input[type=email]').closest('label').hidden=true;
+    form.querySelector('input[type=email]').required=false;
+    form.querySelector('.remember').hidden=true;
+    status.textContent='Adgangen huskes automatisk på denne enhed.';
+    if((await check()).ok){location.replace('/');return}
+    button.disabled=false;
+    form.onsubmit=async e=>{e.preventDefault();button.disabled=true;try{
+     const res=await nativeFetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:form.querySelector('input[type=password]').value})});
+     if(res.ok)location.replace('/');else status.textContent=(await res.json()).error;
+    }catch{status.textContent='Forbindelsen mislykkedes. Prøv igen.'}finally{button.disabled=false}};
+    return;
+   }
+   if(!(await check()).ok)return redirect();
+   window.fetch=async(input,init)=>{const res=await nativeFetch(input,init);if(res.status===401)redirect();return res};
+   window.studioLogout=async()=>{await nativeFetch('/api/logout',{method:'POST'});redirect()};
+   const scripts=await(await nativeFetch('/start.json')).json();
+   for(const item of scripts)await new Promise((resolve,reject)=>{document.body.append(Object.assign(document.createElement('script'),item,{onload:resolve,onerror:reject}))});
+   const button=document.createElement('button');button.className='quiet';button.textContent='Log ud';button.onclick=window.studioLogout;document.querySelector('main>header').append(button);
+   document.body.hidden=false;return;
+  }
   if(!config.url||!config.key)throw Error(config.error||'Supabase mangler.');
   const preferenceKey='studio-remember-login';
   const storage={
