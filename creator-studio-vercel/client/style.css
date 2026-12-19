@@ -400,4 +400,17 @@ body.randomArrowFullscreen{overflow:hidden}
 
 #channelStatistics{max-width:900px}#channelStatistics .tabs{display:flex;flex-wrap:wrap;gap:8px}#channelStatistics .tabs button{min-height:44px}.statisticsRange,.statisticsNote{color:var(--muted);line-height:1.6}.statisticsResults{margin-top:32px}.statisticsResults h2{font-size:22px}.statisticsBars{list-style:none;padding:0;display:grid;gap:28px;margin:28px 0}.statisticsLabel{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}.statisticsLabel strong{white-space:nowrap;font-variant-numeric:tabular-nums}.statisticsTrack{height:16px;background:var(--surface,#25262c);border-radius:5px;overflow:hidden}.statisticsTrack>div{height:100%;background:var(--accent,#df303e);border-radius:5px}@media(max-width:600px){.statisticsLabel{flex-wrap:wrap}.statisticsRange{font-size:14px}#channelStatistics .tabs button{flex:1}}
 
-.statisticsMonth{display:grid;gap:8px;margin-top:20px;max-width:260px}.statisticsMonth input{min-height:44px;width:100%;color:inherit;color-scheme:dark}
+/* Inline month selection: the same controls on desktop and mobile. */
+#channelStatistics .statisticsMonth{max-width:440px;margin-top:20px;padding:16px;border:1px solid var(--line,#38383e);border-radius:13px;background:var(--panel,#19191d)}
+#channelStatistics .statisticsYear{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+#channelStatistics .statisticsYear strong{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink,#f4f4f5)}
+#channelStatistics .statisticsYear button{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px}
+#channelStatistics .statisticsYear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#channelStatistics .statisticsMonths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#channelStatistics .statisticsMonths button{min-height:44px;padding:10px 6px;border:1px solid transparent;border-radius:8px;font:inherit;font-size:14px;color:var(--ink,#f4f4f5);background:transparent;transition:background .16s ease,color .16s ease,border-color .16s ease}
+#channelStatistics .statisticsMonths button:hover,#channelStatistics .statisticsYear button:hover{background:var(--line,#38383e)}
+#channelStatistics .statisticsMonths button[aria-pressed="true"]{background:var(--app-accent,var(--accent,#df303e));color:#fff;border-color:currentColor;font-weight:650}
+#channelStatistics .statisticsMonth button:focus-visible{outline:2px solid var(--ink,#f4f4f5);outline-offset:3px}
+#channelStatistics .statisticsYear button:disabled{opacity:.4;cursor:default}
+@media(max-width:480px){#channelStatistics .statisticsMonths{grid-template-columns:repeat(3,minmax(0,1fr))}#channelStatistics .statisticsMonth{padding:12px}}
+@media(prefers-reduced-motion:reduce){#channelStatistics .statisticsMonths button{transition:none}}
